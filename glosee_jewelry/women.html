@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Women's Jewelry - Glosee Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for women's page */
+        .page-title {
+            text-align: center;
+            padding: 100px 20px 20px;
+            font-size: 36px;
+            color: #c9a14a;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #ccc;
+            font-style: italic;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .jewelry-item {
+            background-color: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid #333;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .jewelry-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #c9a14a;
+            box-shadow: 0 10px 25px rgba(201, 161, 74, 0.2);
+        }
+        
+        .jewelry-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .jewelry-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #1a1a1a;
+            transition: transform 0.5s ease;
+        }
+        
+        .jewelry-item:hover .jewelry-img {
+            transform: scale(1.1);
+        }
+        
+        .quick-view {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .jewelry-item:hover .quick-view {
+            transform: translateY(0);
+        }
+        
+        .jewelry-info {
+            padding: 20px;
+        }
+        
+        .jewelry-name {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .jewelry-item:hover .jewelry-name {
+            color: #c9a14a;
+        }
+        
+        .jewelry-price {
+            color: #c9a14a;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .jewelry-description {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+        
+        .jewelry-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .jewelry-item:hover .jewelry-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 8px 12px;
+            background-color: #222;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background-color: #c9a14a;
+            color: black;
+        }
+        
+        .back-button {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            padding: 12px 25px;
+            background-color: #c9a14a;
+            color: #000;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #e6c76a;
+        }
+        
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .lightbox-content {
+            max-width: 800px;
+            width: 90%;
+            background-color: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #c9a14a;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .lightbox-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .lightbox-info {
+            padding: 30px;
+        }
+        
+        .lightbox-name {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .lightbox-price {
+            color: #c9a14a;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .lightbox-description {
+            color: #ddd;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .lightbox-details {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            color: #c9a14a;
+        }
+        
+        .lightbox-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .nav-btn {
+            background-color: #c9a14a;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background-color: #e6c76a;
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .favorite-btn:hover, .favorite-btn.active {
+            background-color: #c9a14a;
+            color: black;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+                padding: 120px 20px 15px;
+            }
+            
+            .lightbox-content {
+                width: 95%;
+            }
+            
+            .lightbox-img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="logo.png" alt="Glosee Jewelry Logo" class="logo">
+        <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="men.html">Men</a>
+    <a href="women.html">Women</a>
+    <a href="contact.html">Contact</a>
+    <div class="cart-icon" id="cartIcon">
+        <i class="fas fa-shopping-cart" style="color: white; font-size: 20px;"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</nav>
+    </header>
+
+    <!-- Women's Jewelry Page Content -->
+    <section>
+        <h1 class="page-title">Women's Jewelry Collection</h1>
+        <p class="page-subtitle">Elegance in Every Detail</p>
+        
+        <div class="gallery" id="jewelryGallery">
+            <!-- Jewelry items will be populated by JavaScript -->
+        </div>
+        
+        <a href="shop.html" class="back-button">← Back to Shop</a>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="closeLightbox">&times;</span>
+            <img id="lightboxImage" src="" alt="" class="lightbox-img">
+            <div class="lightbox-info">
+                <h2 id="lightboxName"></h2>
+                <p id="lightboxPrice"></p>
+                <p id="lightboxDescription"></p>
+                <div id="lightboxDetails"></div>
+                <div class="lightbox-nav">
+                    <button id="prevBtn" class="nav-btn">← Previous</button>
+                    <button id="nextBtn" class="nav-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Footer -->
+    <footer>
+        <p>© 2025 Glosee Jewelry. All Rights Reserved.</p>
+        <div style="margin-top: 10px; display: flex; justify-content: center; gap: 20px;">
+            <a href="admin-login.html" style="color: #666; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #333; border-radius: 4px;">
+                <i class="fas fa-lock"></i> Admin Login
+            </a>
+            <a href="contact.html" style="color: #666; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #333; border-radius: 4px;">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Jewelry data
+        const jewelryItems = [
+            {
+                id: 1,
+                name: "Elegant Gold Necklace",
+                price: "$199.99",
+                description: "24K gold plated necklace with diamond accents",
+                details: "Length: 18 inches | Material: Gold Plated | Stone: Diamond",
+                image: "women1.jpg"
+            },
+            {
+                id: 2,
+                name: "Sterling Silver Bracelet",
+                price: "$149.99",
+                description: "Handcrafted silver bracelet with intricate design",
+                details: "Adjustable size | Material: Sterling Silver | Weight: 25g",
+                image: "women2.jpg"
+            },
+            {
+                id: 3,
+                name: "Diamond Stud Earrings",
+                price: "$299.99",
+                description: "0.5 carat diamond studs in white gold",
+                details: "Carat: 0.5 | Material: White Gold | Closure: Push Back",
+                image: "women3.jpg"
+            },
+            {
+                id: 4,
+                name: "Classic Pearl Set",
+                price: "$249.99",
+                description: "Freshwater pearl necklace and earring set",
+                details: "Pearl Size: 7mm | Material: Freshwater Pearl | Set includes necklace and earrings",
+                image: "women4.jpg"
+            },
+            {
+                id: 5,
+                name: "Rose Gold Statement Ring",
+                price: "$129.99",
+                description: "Rose gold ring with crystal embellishments",
+                details: "Size: Adjustable | Material: Rose Gold | Stone: Crystal",
+                image: "women5.jpg"
+            },
+            {
+                id: 6,
+                name: "Sapphire Pendant",
+                price: "$179.99",
+                description: "Blue sapphire pendant on silver chain",
+                details: "Chain Length: 20 inches | Material: Silver | Stone: Blue Sapphire",
+                image: "women6.jpg"
+            },
+            {
+                id: 7,
+                name: "Gold Bangle Set",
+                price: "$159.99",
+                description: "Set of three adjustable gold bangles",
+                details: "Set of 3 | Material: Gold Plated | Adjustable sizes",
+                image: "women7.jpg"
+            },
+            {
+                id: 8,
+                name: "Chandelier Earrings",
+                price: "$89.99",
+                description: "Statement chandelier earrings with crystals",
+                details: "Length: 3 inches | Material: Gold Plated | Stone: Crystal",
+                image: "women8.jpg"
+            },
+            {
+                id: 9,
+                name: "Delicate Gold Anklet",
+                price: "$69.99",
+                description: "14K gold thin chain anklet with charm",
+                details: "Adjustable length | Material: 14K Gold | Charm included",
+                image: "women9.jpg"
+            },
+            {
+                id: 10,
+                name: "Diamond Tennis Bracelet",
+                price: "$399.99",
+                description: "Continuous diamond bracelet in white gold",
+                details: "Length: 7.5 inches | Material: White Gold | Stone: Diamond",
+                image: "women10.jpg"
+            }
+        ];
+
+        // Initialize favorites from localStorage
+        let favorites = JSON.parse(localStorage.getItem('womenFavorites')) || [];
+
+        // Create jewelry gallery
+        const gallery = document.getElementById('jewelryGallery');
+        
+        jewelryItems.forEach((item, index) => {
+            const isFavorite = favorites.includes(item.id);
+            
+            const jewelryItem = document.createElement('div');
+            jewelryItem.className = 'jewelry-item';
+            jewelryItem.dataset.id = item.id;
+            
+            jewelryItem.innerHTML = `
+                <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${item.id}">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <div class="jewelry-img-container">
+                    <img src="${item.image}" alt="${item.name}" class="jewelry-img">
+                    <div class="quick-view">Click to view details</div>
+                </div>
+                <div class="jewelry-info">
+                    <h3 class="jewelry-name">${item.name}</h3>
+                    <p class="jewelry-price">${item.price}</p>
+                    <p class="jewelry-description">${item.description}</p>
+                    <div class="jewelry-actions">
+                        <button class="action-btn view-details" data-id="${item.id}">View Details</button>
+                        <button class="action-btn add-to-cart" data-id="${item.id}">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+            
+            gallery.appendChild(jewelryItem);
+        });
+
+        // Lightbox elements
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxName = document.getElementById('lightboxName');
+        const lightboxPrice = document.getElementById('lightboxPrice');
+        const lightboxDescription = document.getElementById('lightboxDescription');
+        const lightboxDetails = document.getElementById('lightboxDetails');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let currentItemIndex = 0;
+
+        // Open lightbox function
+        function openLightbox(index) {
+            currentItemIndex = index;
+            const item = jewelryItems[index];
+            
+            lightboxImage.src = item.image;
+            lightboxImage.alt = item.name;
+            lightboxName.textContent = item.name;
+            lightboxPrice.textContent = item.price;
+            lightboxDescription.textContent = item.description;
+            lightboxDetails.textContent = item.details;
+            
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        // Close lightbox function
+        function closeLightboxFunc() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event delegation for gallery clicks
+        gallery.addEventListener('click', function(e) {
+            const jewelryItem = e.target.closest('.jewelry-item');
+            const viewDetailsBtn = e.target.closest('.view-details');
+            const addToCartBtn = e.target.closest('.add-to-cart');
+            const favoriteBtn = e.target.closest('.favorite-btn');
+            
+            if (jewelryItem && !viewDetailsBtn && !addToCartBtn && !favoriteBtn) {
+                const id = parseInt(jewelryItem.dataset.id);
+                const index = jewelryItems.findIndex(item => item.id === id);
+                openLightbox(index);
+            }
+            
+            if (viewDetailsBtn) {
+                const id = parseInt(viewDetailsBtn.dataset.id);
+                const index = jewelryItems.findIndex(item => item.id === id);
+                openLightbox(index);
+            }
+            
+            if (addToCartBtn) {
+                const id = parseInt(addToCartBtn.dataset.id);
+                const item = jewelryItems.find(item => item.id === id);
+                const shopCart = JSON.parse(localStorage.getItem('shopCart')) || [];
+                
+                // Check if item already in cart
+                const existingIndex = shopCart.findIndex(cartItem => cartItem.id === id);
+                
+                if (existingIndex !== -1) {
+                    shopCart[existingIndex].quantity += 1;
+                } else {
+                    shopCart.push({
+                        id: id,
+                        name: item.name,
+                        price: parseFloat(item.price.replace('$', '')),
+                        category: 'women',
+                        image: item.image,
+                        quantity: 1
+                    });
+                }
+                
+                localStorage.setItem('shopCart', JSON.stringify(shopCart));
+                alert(`Added "${item.name}" to cart!`);
+                
+                // Update cart count
+                updateCartCount();
+            }
+            
+            if (favoriteBtn) {
+                const id = parseInt(favoriteBtn.dataset.id);
+                const heartIcon = favoriteBtn.querySelector('i');
+                
+                if (favorites.includes(id)) {
+                    // Remove from favorites
+                    favorites = favorites.filter(favId => favId !== id);
+                    favoriteBtn.classList.remove('active');
+                    heartIcon.style.animation = 'none';
+                } else {
+                    // Add to favorites
+                    favorites.push(id);
+                    favoriteBtn.classList.add('active');
+                    heartIcon.style.animation = 'heartBeat 0.5s ease';
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('womenFavorites', JSON.stringify(favorites));
+                
+                // Reset animation after it plays
+                setTimeout(() => {
+                    heartIcon.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Close lightbox events
+        closeLightbox.addEventListener('click', closeLightboxFunc);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightboxFunc();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') closeLightboxFunc();
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            }
+        });
+
+        // Lightbox navigation
+        function navigateLightbox(direction) {
+            currentItemIndex += direction;
+            
+            if (currentItemIndex < 0) {
+                currentItemIndex = jewelryItems.length - 1;
+            } else if (currentItemIndex >= jewelryItems.length) {
+                currentItemIndex = 0;
+            }
+            
+            openLightbox(currentItemIndex);
+        }
+
+        prevBtn.addEventListener('click', () => navigateLightbox(-1));
+        nextBtn.addEventListener('click', () => navigateLightbox(1));
+
+        // Update cart count
+        function updateCartCount() {
+            const shopCart = JSON.parse(localStorage.getItem('shopCart')) || [];
+            const totalItems = shopCart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // Initialize cart count
+        updateCartCount();
+
+        // Add CSS for heart animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes heartBeat {
+                0% { transform: scale(1); }
+                25% { transform: scale(1.3); }
+                50% { transform: scale(1); }
+                75% { transform: scale(1.2); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
